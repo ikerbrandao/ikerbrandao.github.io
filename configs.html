@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Setup do Reki!: hardware, periféricos e configurações do CS2.">
+  <meta name="theme-color" content="#07060c">
+  <title>R e k i ! - Specs</title>
+
+  <link rel="icon" href="assets/svg/BoxCodes/boxcodes.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Rubik+Glitch&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/configs.css">
+  <link rel="stylesheet" href="css/reki.css">
+
+  <script src="scripts/icons.js" defer></script>
+  <script src="scripts/common.js" defer></script>
+  <script type="module" src="scripts/ascii/fx.js"></script>
+  <script type="module" src="scripts/live.js"></script>
+</head>
+<body data-title="R e k i ! - Specs">
+
+  <div class="bg" aria-hidden="true">
+    <video autoplay loop muted playsinline disablepictureinpicture preload="auto" poster="assets/backgrounds/night-garden.jpg">
+      <source src="assets/backgrounds/night-garden.webm" type="video/webm">
+    </video>
+    <div class="rain"></div>
+  </div>
+
+  <header class="hud">
+    <div class="hud__left">
+      <a href="index.html" class="btn" aria-label="Voltar">
+        <i data-icon="arrow-left"></i><span class="btn__label">Back</span>
+      </a>
+    </div>
+    <div class="hud__clock" data-clock></div>
+    <div class="hud__right">
+      <a href="index.html" class="brand" aria-label="BoxCodes — início">
+        <img src="assets/svg/BoxCodes/boxcodes.svg" alt="">
+      </a>
+      <button class="btn" data-about>
+        <i data-icon="circle-help"></i><span class="btn__label">About</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page__inner">
+
+      <div class="page-head">
+        <div>
+          <h1 class="glitch" data-text="MY SPECS">MY SPECS</h1>
+          <p>// hardware · periféricos · cs2</p>
+        </div>
+        <ascii-art piece="cpu-cores" mono size="7" aria-label="Monitor de sistema em ASCII"></ascii-art>
+      </div>
+
+      <div class="grid" data-render="specs" aria-busy="true"><p class="loading">&gt; carregando specs<span class="caret">_</span></p></div>
+
+      <footer class="footer">
+        <span>&copy; <span data-year>2026</span> BoxCodes · base por Felipe Schmitz</span>
+        <span>WebBio 2.1.0</span>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

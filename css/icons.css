@@ -1,0 +1,181 @@
+/* ==========================================================================
+   icons.css — animações dos ícones lucide-animated (MIT), portadas do Motion
+   O gatilho é o hover/foco do host (.ih = link/botão que contém o ícone).
+   ========================================================================== */
+
+.ic {
+  width: 1.15em; height: 1.15em;
+  flex: none;
+  display: inline-block;
+  vertical-align: -0.2em;
+  overflow: visible;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ic * { transform-box: fill-box; transform-origin: center; }
+
+/* gatilho: hover ou foco do host */
+.ih:is(:hover, :focus-visible) .ic { --on: 1; }
+
+@keyframes ic-draw { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 1; } }
+@keyframes ic-draw-pop { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transform: scale(0.5); } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 1; transform: scale(1); } }
+
+/* x — as duas linhas se desenham, a segunda com atraso */
+.ih:is(:hover, :focus-visible) .ic-x path { animation: ic-draw 0.35s ease-out both; }
+.ih:is(:hover, :focus-visible) .ic-x path + path { animation-delay: 0.2s; }
+
+/* check / shield-check — risco desenha com "pop" */
+.ih:is(:hover, :focus-visible) .ic-check path,
+.ih:is(:hover, :focus-visible) .ic-shield-check [data-v] { animation: ic-draw-pop 0.4s ease-out both; }
+
+/* settings / plus / refresh — giro com mola */
+.ih:is(:hover, :focus-visible) .ic-settings { transform: rotate(180deg); transition-duration: 1.1s; }
+.ih:is(:hover, :focus-visible) .ic-plus { transform: rotate(180deg); }
+.ih:is(:hover, :focus-visible) .ic-refresh-cw { transform: rotate(50deg); }
+
+/* download / hard-drive-download — seta desce */
+.ic-download [data-v], .ic-hard-drive-download [data-v] { transition: transform 0.45s cubic-bezier(0.34, 1.8, 0.64, 1); }
+.ic-hard-drive-download [data-v] { transform: translateY(-1px); }
+.ih:is(:hover, :focus-visible) .ic-download [data-v] { transform: translateY(2px); }
+.ih:is(:hover, :focus-visible) .ic-hard-drive-download [data-v] { transform: none; }
+
+/* external-link — seta "pula" para fora */
+@keyframes ic-ext { 50% { transform: translate(2px, -2px) scale(0.92); } }
+.ic-external-link [data-v] { transform-origin: 100% 0; }
+.ih:is(:hover, :focus-visible) .ic-external-link [data-v] { animation: ic-ext 0.5s ease-in-out; }
+
+/* arrow-left / arrow-right — ponta recua, haste encolhe */
+@keyframes ic-nudge-r { 50% { transform: translateX(3px); } }
+@keyframes ic-nudge-l { 50% { transform: translateX(-3px); } }
+@keyframes ic-shrink { 50% { transform: scaleX(0.64); } }
+.ic-arrow-left [data-v="SECOND_PATH_VARIANTS"] { transform-origin: 100% 50%; }
+.ic-arrow-right [data-v="PATH_VARIANTS"] { transform-origin: 0 50%; }
+.ih:is(:hover, :focus-visible) .ic-arrow-left [data-v="PATH_VARIANTS"] { animation: ic-nudge-r 0.4s; }
+.ih:is(:hover, :focus-visible) .ic-arrow-left [data-v="SECOND_PATH_VARIANTS"] { animation: ic-shrink 0.4s; }
+.ih:is(:hover, :focus-visible) .ic-arrow-right [data-v="SECONDARY_PATH_VARIANTS"] { animation: ic-nudge-l 0.4s; }
+.ih:is(:hover, :focus-visible) .ic-arrow-right [data-v="PATH_VARIANTS"] { animation: ic-shrink 0.4s; }
+
+/* eye — pisca */
+@keyframes ic-blink { 50% { transform: scaleY(0.1); opacity: 0.3; } }
+@keyframes ic-pupil { 50% { transform: scale(0.3); opacity: 0.3; } }
+.ih:is(:hover, :focus-visible) .ic-eye path { animation: ic-blink 0.4s ease-in-out; }
+.ih:is(:hover, :focus-visible) .ic-eye circle { animation: ic-pupil 0.4s ease-in-out; }
+
+/* cpu — pinos pulsam */
+@keyframes ic-pin-y { 50% { transform: scaleY(1.5); opacity: 0.8; } }
+@keyframes ic-pin-x { 50% { transform: scaleX(1.5); opacity: 0.8; } }
+.ih:is(:hover, :focus-visible) .ic-cpu [data-v="Y_VARIANTS"] { animation: ic-pin-y 0.5s ease-in-out; }
+.ih:is(:hover, :focus-visible) .ic-cpu [data-v="X_VARIANTS"] { animation: ic-pin-x 0.5s ease-in-out; }
+
+/* delete — tampa levanta */
+.ic-delete [data-v] { transition: transform 0.25s ease; }
+.ih:is(:hover, :focus-visible) .ic-delete [data-v="LID_VARIANTS"] { transform: translateY(-1.1px); }
+.ih:is(:hover, :focus-visible) .ic-delete [data-v="inline"] { transform: translateY(0.5px); }
+
+/* github — corpo redesenha, rabo balança */
+@keyframes ic-wag { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(-15deg); } 30% { transform: rotate(15deg); } 45% { transform: rotate(-10deg); } 60% { transform: rotate(10deg); } 75% { transform: rotate(-5deg); } 90% { transform: rotate(5deg); } }
+@keyframes ic-draw-90 { from { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; transform: scale(0.9); } to { stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 1; transform: scale(1); } }
+.ic-github [data-v="TAIL_VARIANTS"] { transform-origin: 100% 0; }
+.ih:is(:hover, :focus-visible) .ic-github [data-v="BODY_VARIANTS"] { animation: ic-draw-90 0.4s ease-out both; }
+.ih:is(:hover, :focus-visible) .ic-github [data-v="TAIL_VARIANTS"] { animation: ic-draw 0.5s ease-out both, ic-wag 2.5s ease-in-out 0.5s infinite; }
+
+/* key — gira na fechadura */
+@keyframes ic-key { 0% { transform: rotate(-3deg); } 60% { transform: rotate(-33deg); } 80% { transform: rotate(-25deg); } 100% { transform: rotate(-28deg); } }
+.ih:is(:hover, :focus-visible) .ic-key { animation: ic-key 0.6s ease-in-out forwards; }
+
+/* link — corrente treme */
+@keyframes ic-link { 50% { transform: rotate(-5deg); } }
+.ih:is(:hover, :focus-visible) .ic-link { animation: ic-link 0.5s ease-in-out; }
+
+/* lock / lock-open — cadeado balança, arco abre/fecha */
+@keyframes ic-lock { 0% { transform: rotate(-3deg) scale(0.95); } 33% { transform: rotate(1deg) scale(1.05); } 66% { transform: rotate(-2deg) scale(0.98); } 100% { transform: none; } }
+@keyframes ic-lock-open { 0% { transform: rotate(2deg) scale(1.05); } 33% { transform: rotate(4deg) scale(0.95); } 66% { transform: rotate(-2deg) scale(1.02); } 100% { transform: none; } }
+.ic-lock [data-v], .ic-lock-open [data-v] { stroke-dasharray: 1 1; transition: stroke-dashoffset 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.ic-lock-open [data-v] { stroke-dashoffset: 0.2; }
+.ih:is(:hover, :focus-visible) .ic-lock, .ic-lock.is-active { animation: ic-lock 1s cubic-bezier(0.4, 0, 0.2, 1); }
+.ih:is(:hover, :focus-visible) .ic-lock [data-v], .ic-lock.is-active [data-v] { stroke-dashoffset: 0.3; }
+.ih:is(:hover, :focus-visible) .ic-lock-open, .ic-lock-open.is-active { animation: ic-lock-open 1s cubic-bezier(0.4, 0, 0.2, 1); }
+.ih:is(:hover, :focus-visible) .ic-lock-open [data-v], .ic-lock-open.is-active [data-v] { stroke-dashoffset: 0; }
+
+/* login / logout — seta empurra */
+@keyframes ic-push-r { 50% { transform: translateX(3px); } }
+@keyframes ic-push-l { 50% { transform: translateX(-3px); } }
+.ih:is(:hover, :focus-visible) .ic-login [data-v] { animation: ic-push-r 0.4s; }
+.ih:is(:hover, :focus-visible) .ic-logout [data-v] { animation: ic-push-l 0.4s; }
+
+/* menu — vira X */
+.ic-menu line { transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.2s; }
+.ih:is(:hover, :focus-visible) .ic-menu [data-c="1"], [aria-expanded="true"] .ic-menu [data-c="1"] { transform: translateY(6px) rotate(45deg); }
+.ih:is(:hover, :focus-visible) .ic-menu [data-c="2"], [aria-expanded="true"] .ic-menu [data-c="2"] { opacity: 0; }
+.ih:is(:hover, :focus-visible) .ic-menu [data-c="3"], [aria-expanded="true"] .ic-menu [data-c="3"] { transform: translateY(-6px) rotate(-45deg); }
+
+/* play / pause */
+@keyframes ic-play { 20% { transform: translateX(-1px) rotate(-10deg); } 50% { transform: translateX(2px); } }
+@keyframes ic-bar-l { 20% { transform: translateY(2px); } 50%, 100% { transform: none; } }
+@keyframes ic-bar-r { 20% { transform: none; } 50% { transform: translateY(2px); } 100% { transform: none; } }
+.ih:is(:hover, :focus-visible) .ic-play [data-v] { animation: ic-play 0.5s; }
+.ih:is(:hover, :focus-visible) .ic-pause [data-v="LEFT_RECT_VARIANTS"] { animation: ic-bar-l 0.5s; }
+.ih:is(:hover, :focus-visible) .ic-pause [data-v="RIGHT_RECT_VARIANTS"] { animation: ic-bar-r 0.5s; }
+
+/* terminal — cursor pisca (sempre, quando .is-active) */
+@keyframes ic-cursor { 50% { opacity: 0; } }
+.ih:is(:hover, :focus-visible) .ic-terminal [data-v], .ic-terminal.is-active [data-v] { animation: ic-cursor 0.8s linear infinite; }
+
+/* user — cabeça e ombros se desenham */
+.ih:is(:hover, :focus-visible) .ic-user [data-v="CIRCLE_VARIANT"] { animation: ic-draw-pop 0.4s ease-out both; }
+.ih:is(:hover, :focus-visible) .ic-user [data-v="PATH_VARIANT"] { animation: ic-draw 0.4s ease-out 0.2s both; }
+
+/* chrome (login Google) — anéis se desenham em sequência */
+.ih:is(:hover, :focus-visible) .ic-chrome [data-v] { animation: ic-draw 0.45s ease-out both; }
+.ih:is(:hover, :focus-visible) .ic-chrome [data-c="3"] { animation-delay: 0.3s; }
+
+/* circle-help — interrogação balança */
+@keyframes ic-help { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+.ih:is(:hover, :focus-visible) .ic-circle-help [data-v] { animation: ic-help 0.5s ease-in-out; }
+
+/* volume — ondas desenham; .is-muted mostra o X */
+.ic-volume [data-v="mute"] { display: none; }
+.is-muted .ic-volume [data-v="wave"] { display: none; }
+.is-muted .ic-volume [data-v="mute"] { display: inline; }
+.ih:is(:hover, :focus-visible) .ic-volume [data-v="wave"] { animation: ic-draw 0.3s ease-out both; }
+.ih:is(:hover, :focus-visible) .ic-volume [data-v="wave"] + [data-v="wave"] { animation-delay: 0.12s; }
+.ih:is(:hover, :focus-visible) .ic-volume [data-v="mute"] { animation: ic-draw 0.3s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ic, .ic * { animation: none !important; transition: none !important; }
+}
+
+/* copy — as duas folhas se afastam */
+.ic-copy [data-v] { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.ih:is(:hover, :focus-visible) .ic-copy [data-v="back"] { transform: translate(-3px, -3px); }
+.ih:is(:hover, :focus-visible) .ic-copy [data-v="front"] { transform: translate(3px, 3px); }
+
+/* eye-off — o risco se desenha */
+.ih:is(:hover, :focus-visible) .ic-eye-off [data-v] { animation: ic-draw 0.35s ease-out both; }
+
+/* upload — seta sobe */
+.ic-upload [data-v] { transition: transform 0.45s cubic-bezier(0.34, 1.8, 0.64, 1); }
+.ih:is(:hover, :focus-visible) .ic-upload [data-v], .is-drag .ic-upload [data-v] { transform: translateY(-2px); }
+
+/* audio-lines — barras dançam (sempre com .is-active) */
+@keyframes ic-eq { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.45); } }
+.ih:is(:hover, :focus-visible) .ic-audio-lines [data-v], .ic-audio-lines.is-active [data-v] { animation: ic-eq 0.8s ease-in-out infinite; }
+.ic-audio-lines [data-v]:nth-of-type(3) { animation-delay: 0.15s !important; }
+.ic-audio-lines [data-v]:nth-of-type(4) { animation-delay: 0.3s !important; }
+.ic-audio-lines [data-v]:nth-of-type(5) { animation-delay: 0.45s !important; }
+
+/* file-text — linhas se escrevem */
+.ih:is(:hover, :focus-visible) .ic-file-text [data-v] { animation: ic-draw 0.3s ease-out both; }
+.ih:is(:hover, :focus-visible) .ic-file-text [data-v]:nth-of-type(4) { animation-delay: 0.1s; }
+.ih:is(:hover, :focus-visible) .ic-file-text [data-v]:nth-of-type(5) { animation-delay: 0.2s; }
+
+/* folder-open / home */
+@keyframes ic-folder { 50% { transform: rotate(-4deg) translateY(-1px); } }
+.ih:is(:hover, :focus-visible) .ic-folder-open [data-v], .is-drag .ic-folder-open [data-v] { animation: ic-folder 0.5s ease-in-out; }
+.ih:is(:hover, :focus-visible) .ic-home [data-v] { animation: ic-draw 0.4s ease-out both; }
+
+/* gauge — ponteiro varre do zero até o fim e volta */
+.ic-gauge [data-v="NEEDLE"] { transform-origin: 12px 14px; transform-box: view-box; }
+.ih:is(:hover, :focus-visible) .ic-gauge [data-v="NEEDLE"] { animation: ic-needle 0.7s ease-in-out; }
+@keyframes ic-needle { 0% { transform: rotate(0); } 35% { transform: rotate(-95deg); } 75% { transform: rotate(18deg); } 100% { transform: rotate(0); } }

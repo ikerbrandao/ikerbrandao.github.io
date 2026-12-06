@@ -1,0 +1,282 @@
+/* ==========================================================================
+   reki.css — camada do Reki! por cima do tema base da BoxCodes.
+   Noite + lua: o fundo é o mesmo do perfil Steam (jardim japonês ao luar),
+   o cartão imita o perfil do Discord (banner, avatar redondo, status,
+   insígnias e coleção de jogos).
+   ========================================================================== */
+
+:root {
+  --ink-0: #07060c;
+  --ink-1: #0c0b14;
+  --ink-2: #14121f;
+  --ink-3: #1f1c2e;
+  --panel: rgba(10, 9, 18, 0.8);
+  --moon: #f0b232;          /* amarelo do "ausente" do Discord */
+  --night: #8f86c9;         /* lilás do céu do fundo */
+  --sakura: #d98bb0;        /* flores do fundo */
+  --line: rgba(220, 215, 255, 0.14);
+  --line-strong: rgba(220, 215, 255, 0.38);
+}
+
+body { background: var(--ink-0); }
+[hidden] { display: none !important; }
+
+/* fundo: colorido (escurecido) em vez do preto e branco do tema base */
+.bg video { filter: saturate(0.85) contrast(1.05) brightness(0.55); opacity: 0.9; }
+.bg .rain { opacity: 0.28; }
+.bg::after { background: radial-gradient(ellipse at center, transparent 30%, rgba(4, 3, 10, 0.88) 100%); }
+.panel { backdrop-filter: blur(12px) saturate(0.6); }
+
+/* tela de revelação com um brilho de lua */
+.gate { background: radial-gradient(ellipse at 50% 35%, rgba(60, 50, 110, 0.35), #05040a 70%); backdrop-filter: blur(14px) saturate(0.4); }
+.gate__logo { text-shadow: 0 0 22px rgba(240, 178, 50, 0.25), 0 0 2px #fff; }
+.gate__hint { color: var(--night); }
+
+/* ---------------- banner (pincelada branca do Discord) ---------------- */
+.card { overflow: visible; }
+.banner {
+  /* o banner do Discord do Reki!, na mesma proporção */
+  aspect-ratio: 375 / 131;
+  background: #fdfdfd url("../assets/banner.jpg") center / cover no-repeat;
+}
+.card > .panel__body { padding-top: 0; }
+
+/* ---------------- identidade ---------------- */
+.id { align-items: start; margin-top: -70px; }
+.id__av { position: relative; }
+.avatar {
+  width: 128px; height: 128px; padding: 0;
+  border: 6px solid var(--ink-1); border-radius: 50%;
+  background: #fff; overflow: visible;
+  box-shadow: 0 0 0 1px var(--line-strong), 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.avatar img { border-radius: 50%; filter: none; }
+.avatar:hover img { filter: brightness(1.05) saturate(1.1); }
+.avatar::after { display: none; } /* selo de texto do tema base */
+.avatar__scan { left: 12px; right: 12px; top: 12px; border-radius: 2px; }
+@keyframes scan { 0%, 100% { transform: translateY(0); opacity: 0; } 10%, 90% { opacity: 1; } 50% { transform: translateY(92px); } }
+
+/* bolinha de status: lua (ausente), verde (online), vermelha (ocupado), cinza (offline) */
+.avatar__status {
+  position: absolute; right: 2px; bottom: 2px;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--ink-1);
+  display: grid; place-items: center;
+}
+.avatar__status::before {
+  content: ""; width: 20px; height: 20px; border-radius: 50%;
+  background: #80848e;
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 4px, #000 4.5px);
+          mask: radial-gradient(circle at 50% 50%, transparent 0 4px, #000 4.5px);
+}
+.avatar[data-status="online"] .avatar__status::before { background: #23a55a; -webkit-mask: none; mask: none; }
+.avatar[data-status="in-game"] .avatar__status::before { background: #23a55a; -webkit-mask: none; mask: none; box-shadow: 0 0 10px #23a55a; }
+.avatar[data-status="busy"] .avatar__status::before {
+  -webkit-mask: none; mask: none;
+  background: linear-gradient(var(--ink-1), var(--ink-1)) center / 12px 4px no-repeat, #f23f43;
+}
+.avatar[data-status="away"] .avatar__status::before {
+  background: var(--moon);
+  -webkit-mask: radial-gradient(circle at 28% 28%, transparent 0 7px, #000 7.5px);
+          mask: radial-gradient(circle at 28% 28%, transparent 0 7px, #000 7.5px);
+}
+
+/* balão do status personalizado */
+.bubble {
+  position: absolute; left: 118px; top: 8px; z-index: 2;
+  margin: 0; padding: 8px 14px;
+  max-width: 220px;
+  font-size: 13px; color: #dbdee1; white-space: nowrap;
+  background: rgba(30, 31, 36, 0.95);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+.bubble::before, .bubble::after { content: ""; position: absolute; border-radius: 50%; background: rgba(30, 31, 36, 0.95); }
+.bubble::before { width: 14px; height: 14px; left: 6px; top: -9px; }
+.bubble::after { width: 7px; height: 7px; left: -4px; top: -16px; }
+
+.id__text { padding-top: 70px; }
+.id__name { font-size: clamp(40px, 7vw, 60px); text-shadow: 0 0 24px rgba(143, 134, 201, 0.35); }
+.id__handle {
+  margin: 0 0 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  font-size: 13px; color: #dbdee1;
+}
+.id__handle .sep { color: var(--grey-2); }
+.guild {
+  padding: 1px 8px; border-radius: 6px;
+  font-weight: 800; font-size: 12px; color: #fff;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line);
+}
+.avatar[data-status="away"] ~ .id__text .dot,
+.id__av:has(.avatar[data-status="away"]) ~ .id__text .dot { background: var(--moon); border: 0; box-shadow: 0 0 8px rgba(240, 178, 50, 0.6); }
+.id__av:has(.avatar[data-status="online"]) ~ .id__text .dot,
+.id__av:has(.avatar[data-status="in-game"]) ~ .id__text .dot { background: #23a55a; box-shadow: 0 0 8px #23a55a; }
+.id__av:has(.avatar[data-status="busy"]) ~ .id__text .dot { background: #f23f43; }
+
+/* ---------------- insígnias ---------------- */
+.badges {
+  display: inline-flex; flex-wrap: wrap; gap: 4px;
+  padding: 4px 6px; border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35); border: 1px solid var(--line);
+}
+.badge { width: 26px; height: 26px; border: 0; background: transparent; border-radius: 6px; }
+.badge svg { width: 20px; height: 20px; }
+.badge:hover { background: rgba(255, 255, 255, 0.08); }
+.badge--boost { color: #5ab4ff; }
+.badge--quest { color: #23c3a5; }
+.badge--game { color: #3fc55f; }
+.badge--sword { color: #4f9bff; }
+.badge--shield { color: #9b6cff; }
+.badge--hash { color: #26c281; }
+.badge--more { width: auto; padding: 0 6px; font-size: 12px; font-weight: 700; color: #dbdee1; }
+
+/* ---------------- citação ---------------- */
+.quote { border-left-color: var(--moon); background: linear-gradient(to right, rgba(240, 178, 50, 0.08), transparent); font-style: normal; color: #e6e4f2; font-size: 14px; }
+
+/* ---------------- coleção de jogos ---------------- */
+.games {
+  margin: 0 0 18px; padding: 12px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: rgba(0, 0, 0, 0.3);
+}
+.games__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 11px; letter-spacing: 0.12em; color: var(--grey-3); }
+.games__head b { color: var(--white); letter-spacing: 0.04em; font-size: 13px; }
+.games__head a { display: inline-flex; align-items: center; gap: 4px; color: var(--grey-3); }
+.games__head a:hover { color: var(--white); }
+.games__head .ic { width: 13px; height: 13px; }
+/* CS2 grande à esquerda, os outros 4 em 2×2 à direita */
+.games__row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; }
+.game {
+  position: relative; display: block; overflow: visible;
+  aspect-ratio: 460 / 215;
+  border-radius: 8px; border: 1px solid var(--line);
+  transition: transform 0.2s var(--ease), border-color 0.2s;
+}
+.game img { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; filter: saturate(0.8) brightness(0.9); transition: filter 0.2s; }
+.game:hover { transform: translateY(-2px); border-color: var(--moon); }
+.game:hover img { filter: none; }
+.game--main { grid-row: span 2; aspect-ratio: auto; }
+.game__info {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: grid; padding: 18px 8px 6px; border-radius: 0 0 7px 7px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  line-height: 1.2;
+}
+.game__info b { font-size: 12px; color: #fff; }
+.game__info small { font-size: 10px; color: var(--moon); letter-spacing: 0.08em; }
+.game[data-tip]::after { white-space: nowrap; }
+
+.stats { margin: 10px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.stats div { padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); text-align: center; }
+.stats dt { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--grey-3); }
+.stats dd { margin: 0; font-weight: 800; font-size: 16px; color: var(--white); }
+
+/* ---------------- links / player ---------------- */
+.tile:hover { border-color: var(--moon); }
+.tile.is-copied .tile__label::after { content: " · copiado!"; color: var(--black); }
+.player { border-color: var(--line); background: rgba(12, 10, 24, 0.55); }
+.player__art { background: #1b1830; }
+.player.is-playing .player__art { box-shadow: 0 0 22px rgba(240, 178, 50, 0.25); }
+.player.no-audio #total-time::after { content: " · indisponível"; color: var(--grey-2); }
+
+/* capa do álbum por cima do player do YouTube (que só toca o áudio) */
+.player__cover { position: relative; width: 84px; height: 84px; }
+.player__cover .player__art { position: relative; z-index: 1; display: block; }
+.player__yt { position: absolute; inset: 0; overflow: hidden; border-radius: 10px; opacity: 0.01; pointer-events: none; }
+.player__yt iframe { width: 200px; height: 200px; transform: scale(0.42); transform-origin: 0 0; border: 0; }
+
+/* direitos autorais da música */
+.copyright {
+  margin: 14px 0 0; padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 10px; line-height: 1.6; letter-spacing: 0.04em; color: var(--grey-2);
+}
+.copyright b, .copyright i { color: var(--grey-3); }
+
+/* horas totais em destaque */
+.stats__hours dd { color: var(--moon); }
+.range { background: linear-gradient(to right, var(--moon) var(--p), rgba(255, 255, 255, 0.12) var(--p)); }
+.player.is-playing .player__eq { color: var(--moon); }
+
+.card__foot .ic-moon, .card__foot [data-icon="moon"] { color: var(--moon); }
+.card__foot span:nth-child(2) { color: var(--grey-3); }
+
+/* ---------------- responsivo ---------------- */
+@media (max-width: 620px) {
+  .games__row { grid-template-columns: 1fr 1fr; }
+  .game--main { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 460 / 215; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .player__cover { width: 56px; height: 56px; }
+  .card__foot span:nth-child(2) { display: none; }
+}
+@media (max-width: 520px) {
+  .id { margin-top: -62px; }
+  .id__text { padding-top: 6px; }
+  .bubble { position: relative; left: auto; top: auto; margin: 12px auto 0; display: inline-block; }
+  .bubble::before, .bubble::after { display: none; }
+  .id__av { display: grid; justify-items: center; }
+  .id__handle { justify-content: center; }
+  .badges { justify-content: center; }
+}
+
+/* ---------------- My Specs: benchmarks reais (WinSAT) ---------------- */
+.tests { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.test {
+  padding: 14px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  transition: border-color 0.2s, background 0.2s;
+}
+.test:hover { border-color: var(--moon); background: rgba(240, 178, 50, 0.04); }
+.test header { display: grid; gap: 2px; margin-bottom: 10px; }
+.test header b { font-size: 12px; letter-spacing: 0.24em; color: var(--white); }
+.test header span { font-size: 11px; color: var(--grey-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.test dl { margin: 0; display: grid; gap: 6px; }
+.test dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px dotted var(--line); padding-bottom: 4px; }
+.test dt { font-size: 11px; color: var(--grey-4); }
+.test dt small { color: var(--grey-2); }
+.test dd { margin: 0; font-size: 11px; color: var(--grey-3); white-space: nowrap; }
+.test dd b { font-size: 16px; color: var(--moon); font-variant-numeric: tabular-nums; }
+.bench__src code, .bench__note code { color: var(--white); }
+
+/* ---------------- links: Steam · Discord · GitHub lado a lado ---------------- */
+.links--3 { grid-template-columns: repeat(3, 1fr); }
+.links--3 .tile { padding: 0 12px; gap: 8px; }
+@media (max-width: 620px) { .links--3 { grid-template-columns: 1fr; } }
+
+/* ---------------- equalizador do player ----------------
+   Barras de largura fixa (o texto ▁▂▃ antigo trocava de largura a cada quadro).
+   As barras animam sempre; o "volume" delas sobe e desce suave com o play/pause. */
+.player__eq {
+  display: inline-flex; align-items: flex-end; gap: 3px;
+  width: 50px; height: 18px; flex: none;
+  font-size: 0; letter-spacing: 0;
+  color: var(--grey-3);
+  transform: scaleY(0.18); transform-origin: bottom;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s;
+}
+.player.is-playing .player__eq, .mini.is-playing .player__eq { transform: scaleY(1); color: var(--moon); }
+.player__eq i {
+  flex: 1; height: 100%; border-radius: 2px 2px 0 0;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: eq-bar 1.2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  will-change: transform;
+}
+.player__eq i:nth-child(1) { animation-duration: 1.05s; animation-delay: -0.3s; }
+.player__eq i:nth-child(2) { animation-duration: 0.85s; animation-delay: -0.7s; }
+.player__eq i:nth-child(3) { animation-duration: 1.3s;  animation-delay: -0.1s; }
+.player__eq i:nth-child(4) { animation-duration: 0.95s; animation-delay: -0.5s; }
+.player__eq i:nth-child(5) { animation-duration: 1.15s; animation-delay: -0.9s; }
+.player__eq i:nth-child(6) { animation-duration: 0.8s;  animation-delay: -0.2s; }
+.player__eq i:nth-child(7) { animation-duration: 1.25s; animation-delay: -0.6s; }
+.player__eq i:nth-child(8) { animation-duration: 0.9s;  animation-delay: -0.4s; }
+@keyframes eq-bar {
+  0%   { transform: scaleY(0.25); }
+  35%  { transform: scaleY(0.9); }
+  70%  { transform: scaleY(0.45); }
+  100% { transform: scaleY(0.75); }
+}
+.mini__eq.player__eq { width: 34px; height: 10px; gap: 2px; margin-top: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .player__eq i { animation: none; transform: scaleY(0.6); }
+}

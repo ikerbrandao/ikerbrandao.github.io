@@ -1,0 +1,128 @@
+{
+  "sections": [
+    {
+      "title": "HARDWARE",
+      "tag": ".sys",
+      "meta": "8C/12T · 8 GB",
+      "wide": true,
+      "items": [
+        {
+          "k": "Notebook",
+          "v": "Acer Nitro V 15 (ANV15-51)"
+        },
+        {
+          "k": "CPU",
+          "v": "Intel Core i5-13420H (13ª geração)"
+        },
+        {
+          "k": "GPU",
+          "v": "NVIDIA GeForce RTX 3050 Laptop · 6 GB"
+        },
+        {
+          "k": "",
+          "v": "Intel UHD Graphics (integrada)"
+        },
+        {
+          "k": "Motherboard",
+          "v": "Acer RPL Sportage_RTH"
+        },
+        {
+          "k": "RAM",
+          "v": "8 GB (1×8) ADATA DDR5 5200MHz"
+        },
+        {
+          "k": "Storage",
+          "v": "NVMe SM2P41C8 512GB"
+        },
+        {
+          "k": "OS",
+          "v": "Windows 11 Home Single Language 25H2"
+        }
+      ]
+    },
+    {
+      "title": "PERIPHERALS",
+      "tag": ".cfg",
+      "meta": "I/O",
+      "wide": false,
+      "items": [
+        {
+          "k": "Tela",
+          "v": "15.6\" IPS · 1920×1080 · 144Hz"
+        },
+        {
+          "k": "Keyboard",
+          "v": "—"
+        },
+        {
+          "k": "Mouse",
+          "v": "Corsair Katar Pro · 2800 DPI"
+        },
+        {
+          "k": "Headset",
+          "v": "—"
+        }
+      ]
+    },
+    {
+      "title": "CS2",
+      "tag": "/input",
+      "meta": "convars",
+      "wide": false,
+      "items": [
+        {
+          "k": "Sensitivity",
+          "v": "1"
+        },
+        {
+          "k": "Zoom Sensitivity",
+          "v": "0.9"
+        },
+        {
+          "k": "m_yaw",
+          "v": "0.022"
+        },
+        {
+          "k": "Viewmodel FOV",
+          "v": "60"
+        },
+        {
+          "k": "Viewmodel Offset",
+          "v": "X 1 · Y 1 · Z -1"
+        }
+      ]
+    },
+    {
+      "title": "CS2",
+      "tag": "/video.txt",
+      "meta": "1400×1050 · 4:3",
+      "wide": true,
+      "items": [
+        {
+          "k": "Resolution",
+          "v": "1400×1050"
+        },
+        {
+          "k": "Aspect Ratio",
+          "v": "4:3"
+        },
+        {
+          "k": "Display Mode",
+          "v": "Windowed"
+        },
+        {
+          "k": "MSAA",
+          "v": "None"
+        },
+        {
+          "k": "V-Sync",
+          "v": "Disabled"
+        },
+        {
+          "k": "NVIDIA Reflex",
+          "v": "Enabled + Boost"
+        }
+      ]
+    }
+  ]
+}

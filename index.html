@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reki! — perfil, jogos, setup e música.">
+  <meta name="theme-color" content="#07060c">
+  <title>R e k i !</title>
+
+  <link rel="icon" href="assets/avatar.png" type="image/png">
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Rubik+Glitch&display=swap" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/reki.css">
+
+  <!-- Scripts -->
+  <script src="scripts/icons.js" defer></script>
+  <script src="scripts/common.js" defer></script>
+  <script src="scripts/yt-audio.js" defer></script>
+  <script src="scripts/index.js" defer></script>
+  <script type="module" src="scripts/ascii/fx.js"></script>
+  <script type="module" src="scripts/live.js"></script>
+  <noscript><style>.gate { display: none; } .card { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body data-title="R e k i ! - Profile">
+
+  <!-- ===================== Tela de revelação ===================== -->
+  <div class="gate" id="gate" role="button" tabindex="0" aria-label="Clique para revelar o perfil">
+    <div class="gate__pulse pulse" id="gate-pulse" aria-hidden="true"></div>
+    <div class="gate__ui">
+<pre class="gate__logo" aria-hidden="true">██████╗ ███████╗██╗  ██╗ ██╗ ██╗
+██╔══██╗██╔════╝██║ ██╔╝███║ ██║
+██████╔╝█████╗  █████╔╝ ╚██║ ██║
+██╔══██╗██╔══╝  ██╔═██╗  ██║ ╚═╝
+██║  ██║███████╗██║  ██╗ ██║ ██╗
+╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝ ╚═╝ ╚═╝</pre>
+      <p class="gate__cta"><span>[</span> CLICK TO REVEAL <span>]</span></p>
+      <p class="gate__hint">&gt; waiting for the sea<span class="caret">_</span></p>
+      <ol class="gate__log" id="gate-log" aria-live="polite"></ol>
+      <div class="gate__bar" aria-hidden="true"><span id="gate-bar"></span></div>
+    </div>
+  </div>
+
+  <!-- ===================== Fundo (o mesmo do perfil Steam) ===================== -->
+  <div class="bg" aria-hidden="true">
+    <video autoplay loop muted playsinline disablepictureinpicture preload="auto" poster="assets/backgrounds/night-garden.jpg">
+      <source src="assets/backgrounds/night-garden.webm" type="video/webm">
+    </video>
+    <div class="rain"></div>
+  </div>
+
+  <!-- ===================== HUD ===================== -->
+  <header class="hud">
+    <div class="hud__left">
+      <a href="index.html" class="brand" aria-label="BoxCodes — início">
+        <img src="assets/svg/BoxCodes/boxcodes.svg" alt="">
+        <span>BOXCODES<small>// bio.sys</small></span>
+      </a>
+    </div>
+    <div class="hud__clock" data-clock></div>
+    <div class="hud__right">
+      <button class="btn" data-about>
+        <i data-icon="circle-help"></i><span class="btn__label">About</span>
+      </button>
+      <button class="btn btn--icon" data-menu aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <i data-icon="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== Menu lateral ===================== -->
+  <aside class="menu" id="menu" aria-hidden="true">
+    <div class="menu__head">
+      <span>// MENU</span>
+      <button class="x-btn" data-menu aria-label="Fechar menu"><i data-icon="x"></i></button>
+    </div>
+    <nav class="menu__list">
+      <a href="configs.html"><span>01</span><i data-icon="cpu"></i>My Specs</a>
+      <a href="https://steamcommunity.com/profiles/76561199102987890/games/?tab=all" target="_blank" rel="noopener"><span>02</span><img src="assets/svg/Connections/steam.svg" alt="">My Games</a>
+      <a href="https://store.steampowered.com/wishlist/profiles/76561199102987890/" target="_blank" rel="noopener"><span>03</span><img src="assets/svg/Connections/steam.svg" alt="">My Wishlist</a>
+    </nav>
+    <div class="menu__foot">
+      <p>&copy; <span data-year>2026</span> BoxCodes · base por Felipe Schmitz</p>
+      <p>WebBio <b>2.1.0</b> · edição <b>Reki!</b></p>
+    </div>
+  </aside>
+  <div class="menu-shade" id="menu-shade"></div>
+
+  <!-- ===================== Conteúdo ===================== -->
+  <main class="stage">
+    <article class="card panel" id="card" data-tilt="4">
+      <div class="panel__bar">
+        <span class="panel__dots"><i></i><i></i><i></i></span>
+        <span><b>root@reki</b>:~/profile$</span>
+        <span class="sync" id="sync" data-tip="Status vem da Steam">STEAM SYNC <i></i></span>
+      </div>
+
+      <!-- banner no estilo do perfil do Discord -->
+      <div class="banner" aria-hidden="true"></div>
+
+      <div class="panel__body">
+        <!-- Identidade -->
+        <section class="id">
+          <div class="id__av">
+            <a class="avatar" id="avatar-link" href="https://steamcommunity.com/profiles/76561199102987890/" target="_blank" rel="noopener" data-status="away" data-label="ausente" aria-label="Perfil Steam">
+              <img id="avatar" src="assets/avatar.png" alt="Avatar de Reki!" width="128" height="128">
+              <span class="avatar__scan"></span>
+              <span class="avatar__status" aria-hidden="true"></span>
+            </a>
+            <p class="bubble" id="custom-status">Waiting for the sea</p>
+          </div>
+
+          <div class="id__text">
+            <h1 class="id__name glitch" id="name" data-text="Reki!">Reki!</h1>
+            <p class="id__handle">
+              <span>reki_em</span><span class="sep">•</span><span>By Anthropic</span>
+              <span class="guild" data-tip="Tag do servidor">⚡ A\</span>
+            </p>
+            <p class="id__status"><i class="dot"></i><span id="status">ausente</span><span class="sep">·</span><span id="since">steam since 2020</span><span class="sep">·</span><span>🇧🇷 brasil</span></p>
+          </div>
+        </section>
+
+        <!-- Coleção de jogos (Steam) -->
+        <section class="games" aria-label="Coleção de jogos" style="margin-top: 22px">
+          <header class="games__head">
+            <span><b>Coleção de jogos</b> // steam</span>
+            <a href="https://steamcommunity.com/profiles/76561199102987890/games/?tab=all" target="_blank" rel="noopener">ver tudo <i data-icon="external-link"></i></a>
+          </header>
+          <div class="games__row">
+            <a class="game game--main" href="https://store.steampowered.com/app/730/" target="_blank" rel="noopener" data-tip="207 h registradas">
+              <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg" alt="Counter-Strike 2" loading="lazy">
+              <span class="game__info"><b>Counter-Strike 2</b><small>207 h · main</small></span>
+            </a>
+            <a class="game" href="https://store.steampowered.com/app/391220/" target="_blank" rel="noopener" data-tip="Rise of the Tomb Raider">
+              <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/391220/header.jpg" alt="Rise of the Tomb Raider" loading="lazy">
+            </a>
+            <a class="game" href="https://store.steampowered.com/app/447040/" target="_blank" rel="noopener" data-tip="Watch_Dogs 2">
+              <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/447040/header.jpg" alt="Watch_Dogs 2" loading="lazy">
+            </a>
+            <a class="game" href="https://store.steampowered.com/app/714010/" target="_blank" rel="noopener" data-tip="Aimlabs · 147/147 conquistas">
+              <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/714010/header.jpg" alt="Aimlabs" loading="lazy">
+            </a>
+            <a class="game" href="https://store.steampowered.com/app/240/" target="_blank" rel="noopener" data-tip="Counter-Strike: Source">
+              <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/240/header.jpg" alt="Counter-Strike: Source" loading="lazy">
+            </a>
+          </div>
+          <dl class="stats">
+            <div class="stats__hours" data-tip="Soma de todos os jogos da Steam"><dt>horas jogadas</dt><dd id="steam-hours">—</dd></div>
+            <div><dt>nível</dt><dd>14</dd></div>
+            <div><dt>jogos 100%</dt><dd>8</dd></div>
+            <div><dt>conquistas raras</dt><dd>216</dd></div>
+          </dl>
+        </section>
+
+        <!-- Conexões -->
+        <nav class="links links--3" aria-label="Conexões">
+          <a class="tile" href="https://steamcommunity.com/profiles/76561199102987890/" target="_blank" rel="noopener">
+            <span class="tile__idx">01</span><img src="assets/svg/Connections/steam.svg" alt=""><span class="tile__label">Steam</span><span class="tile__go"><i data-icon="external-link"></i></span>
+          </a>
+          <a class="tile" href="https://discord.com/app" target="_blank" rel="noopener" data-copy="reki_em" data-tip="clique para copiar: reki_em">
+            <span class="tile__idx">02</span><img src="assets/svg/Connections/discord.svg" alt=""><span class="tile__label">Discord</span><span class="tile__go"><i data-icon="copy"></i></span>
+          </a>
+          <a class="tile" href="https://github.com/ikerbrandao" target="_blank" rel="noopener">
+            <span class="tile__idx">03</span><img src="assets/svg/Connections/github.svg" alt=""><span class="tile__label">GitHub</span><span class="tile__go"><i data-icon="external-link"></i></span>
+          </a>
+          <a class="tile tile--wide" href="configs.html">
+            <span class="tile__idx">04</span><i data-icon="cpu" class="tile__ic"></i><span class="tile__label">My Specs</span><span class="tile__go"><i data-icon="arrow-right"></i></span>
+          </a>
+        </nav>
+
+        <!-- Player (áudio pelo player oficial do YouTube) -->
+        <section class="player" aria-label="Player de música">
+          <div class="player__cover">
+            <div id="yt-player" class="player__yt" data-video="Qr0-7Ds79zo" data-start="296"></div>
+            <img class="player__art" src="assets/audio-player/dark-side-of-the-moon.jpg" alt="Capa: The Dark Side of the Moon">
+          </div>
+          <div class="player__main">
+            <div class="player__meta">
+              <div class="player__titles">
+                <a id="song-name" href="https://www.youtube.com/watch?v=Qr0-7Ds79zo&amp;t=296s" target="_blank" rel="noopener">Time</a>
+                <a id="artist-name" href="https://www.youtube.com/@pinkfloyd" target="_blank" rel="noopener">Pink Floyd · The Dark Side of the Moon</a>
+              </div>
+              <span class="player__eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <input type="range" id="progress" class="range" value="0" min="0" max="100" step="0.1" aria-label="Progresso">
+            <div class="player__row">
+              <span class="player__time"><span id="current-time">04:56</span> / <span id="total-time">06:56</span></span>
+              <div class="player__controls">
+                <button id="play-btn" class="ctrl" aria-label="Tocar">
+                  <i data-icon="play" class="ctrl__play"></i>
+                  <i data-icon="pause" class="ctrl__pause"></i>
+                </button>
+                <div class="vol" id="vol">
+                  <button id="mute-btn" class="ctrl ctrl--sm ih" type="button" aria-label="Mutar" aria-pressed="false"><i data-icon="volume"></i></button>
+                  <input type="range" id="volume" class="range range--vol" min="0" max="100" value="35" aria-label="Volume">
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="card__foot">
+          <span id="views-wrap" class="ih" data-ih data-tip="Visitas totais" hidden><i data-icon="eye"></i> <b id="views">—</b> views</span>
+          <span><i data-icon="moon"></i> discord: reki_em</span>
+          <span>[space] play · [←/→] 5s</span>
+        </footer>
+        <p class="copyright">
+          ♪ <b>Time</b> — Pink Floyd, do álbum <i>The Dark Side of the Moon</i> (1973).
+          © Pink Floyd Music Ltd. / Pink Floyd Records. Todos os direitos reservados aos seus titulares.
+          Áudio tocado pelo player oficial do YouTube; capa do álbum usada só para identificar a música.
+        </p>
+      </div>
+    </article>
+  </main>
+
+</body>
+</html>
