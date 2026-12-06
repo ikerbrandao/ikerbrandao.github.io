@@ -40,6 +40,11 @@
       this._duration = NaN;
       this._time = this.start;
       this._timer = 0;
+      // fade-in: a música entra do silêncio até o volume escolhido na 1ª vez que toca
+      this.fadeMs = parseFloat(host.dataset.fade) || 5000;
+      this._gain = 0;
+      this._faded = false;
+      this._fadeTimer = 0;
 
       const mount = document.createElement("div");
       host.append(mount);
@@ -66,9 +71,27 @@
 
     _emit(type) { this.dispatchEvent(new Event(type)); }
 
+    // volume real do YouTube = volume escolhido × ganho do fade
+    _apply() {
+      if (this._ready) this.player.setVolume(Math.round(this._volume * this._gain * 100));
+    }
+
+    _fadeIn() {
+      if (this._faded) return;
+      this._faded = true;
+      const t0 = performance.now();
+      clearInterval(this._fadeTimer);
+      this._fadeTimer = setInterval(() => {
+        const p = Math.min(1, (performance.now() - t0) / this.fadeMs);
+        this._gain = p * p; // curva suave: começa bem baixinho e cresce devagar
+        this._apply();
+        if (p >= 1) clearInterval(this._fadeTimer);
+      }, 40);
+    }
+
     _onReady() {
       this._ready = true;
-      this.player.setVolume(Math.round(this._volume * 100));
+      this._apply();
       this._muted ? this.player.mute() : this.player.unMute();
       this._readDuration();
       // tenta tocar já ao abrir; se o navegador bloquear, toca no primeiro clique
@@ -91,6 +114,7 @@
       if (s === YTS.PLAYING) {
         this._want = false;
         if (this._paused) { this._paused = false; this._emit("play"); }
+        this._fadeIn();
         clearInterval(this._timer);
         this._timer = setInterval(() => {
           this._time = this.player.getCurrentTime();
@@ -118,7 +142,7 @@
     get volume() { return this._volume; }
     set volume(v) {
       this._volume = Math.min(1, Math.max(0, v));
-      if (this._ready) this.player.setVolume(Math.round(this._volume * 100));
+      this._apply();
       this._emit("volumechange");
     }
     get muted() { return this._muted; }
@@ -133,7 +157,7 @@
       if (this._ready) {
         // o YouTube às vezes aplica o mute do autoplay bloqueado: reaplica a preferência
         this._muted ? this.player.mute() : this.player.unMute();
-        this.player.setVolume(Math.round(this._volume * 100));
+        this._apply();
         this.player.playVideo();
       }
       return Promise.resolve();
