@@ -239,9 +239,6 @@ body { background: var(--ink-0); }
 .bench__src code, .bench__note code { color: var(--white); }
 
 /* ---------------- links: Steam · Discord · GitHub lado a lado ---------------- */
-.links--3 { grid-template-columns: repeat(3, 1fr); }
-.links--3 .tile { padding: 0 12px; gap: 8px; }
-@media (max-width: 620px) { .links--3 { grid-template-columns: 1fr; } }
 
 /* ---------------- equalizador do player ----------------
    Barras de largura fixa (o texto ▁▂▃ antigo trocava de largura a cada quadro).
