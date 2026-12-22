@@ -89,16 +89,6 @@ body.is-revealed .card.is-in { animation: none; opacity: 1; transform: none; }
   100% { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
 }
 
-.sync { display: inline-flex; align-items: center; gap: 6px; }
-/* tooltip ancorado à direita para não vazar da tela */
-.sync[data-tip]::after { left: auto; right: -12px; bottom: auto; top: calc(100% + 8px); transform: translateY(-4px); }
-.sync[data-tip]:hover::after { transform: none; }
-.sync i { width: 7px; height: 7px; border: 1px solid var(--grey-3); animation: sync-blink 1.1s steps(1, end) infinite; }
-.sync.is-ok i { background: var(--white); border-color: var(--white); box-shadow: 0 0 8px var(--white); }
-.sync.is-fail i { background: transparent; border-style: dashed; animation-duration: 0.6s; }
-@keyframes sync-blink { 50% { opacity: 0.15; box-shadow: none; } }
-@media (prefers-reduced-motion: reduce) { .sync i { animation: none; } }
-
 /* ---------------- Identidade ---------------- */
 .id { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
 
@@ -111,17 +101,6 @@ body.is-revealed .card.is-in { animation: none; opacity: 1; transform: none; }
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); transition: filter 0.4s; }
 .avatar:hover img { filter: grayscale(0.2) contrast(1.05); }
-.avatar::after { /* selo de status */
-  content: attr(data-label);
-  position: absolute; left: -1px; bottom: -10px;
-  padding: 1px 6px;
-  font-size: 9px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase;
-  background: var(--grey-1); color: var(--grey-4);
-}
-.avatar[data-status="online"]::after,
-.avatar[data-status="in-game"]::after { background: var(--white); color: var(--black); }
-.avatar[data-status="away"]::after,
-.avatar[data-status="busy"]::after { background: var(--grey-3); color: var(--black); }
 .avatar__scan { /* linha de scanner descendo */
   position: absolute; left: 4px; right: 4px; top: 4px; height: 2px;
   background: rgba(255, 255, 255, 0.6);
@@ -135,12 +114,6 @@ body.is-revealed .card.is-in { animation: none; opacity: 1; transform: none; }
 .id__name { margin: 2px 0 4px; font: 400 clamp(36px, 7vw, 58px)/1 var(--display); color: var(--white); word-break: break-word; }
 .id__status { margin: 0 0 10px; font-size: 12px; color: var(--grey-3); text-transform: lowercase; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .id__status .sep { color: var(--grey-1); }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--grey-1); }
-.avatar[data-status="online"] ~ .id__text .dot,
-.avatar[data-status="in-game"] ~ .id__text .dot { background: var(--white); box-shadow: 0 0 8px var(--white); animation: blink 1.6s steps(1) infinite; }
-/* ausente: anel meio apagado que pulsa devagar · ocupado: cheio, sem brilho */
-.avatar[data-status="away"] ~ .id__text .dot { background: transparent; border: 2px solid var(--grey-3); animation: blink 3s steps(1) infinite; }
-.avatar[data-status="busy"] ~ .id__text .dot { background: var(--grey-3); }
 
 .badges { display: flex; gap: 8px; }
 .badge { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); transition: border-color 0.2s, background 0.2s; }
@@ -290,7 +263,6 @@ body.is-revealed .card.is-in { animation: none; opacity: 1; transform: none; }
   .gate__ui { max-width: 100%; }
   .gate__cta { font-size: 13px; letter-spacing: 0.24em; padding: 10px 14px; }
   .panel__body { padding: 18px 14px; }
-  .card .panel__bar > span:nth-child(2) { display: none; }
   .id { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .id__status, .badges { justify-content: center; }
   .links { grid-template-columns: 1fr; }
