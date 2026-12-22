@@ -1,8 +1,7 @@
 /* ==========================================================================
    reki.css — camada do Reki! por cima do tema base da BoxCodes.
    Noite + lua: o fundo é o mesmo do perfil Steam (jardim japonês ao luar),
-   o cartão imita o perfil do Discord (banner, avatar redondo, status,
-   insígnias e coleção de jogos).
+   o cartão imita o perfil do Discord (banner, avatar redondo, insígnias e coleção de jogos).
    ========================================================================== */
 
 :root {
@@ -11,7 +10,7 @@
   --ink-2: #14121f;
   --ink-3: #1f1c2e;
   --panel: rgba(10, 9, 18, 0.8);
-  --moon: #f0b232;          /* amarelo do "ausente" do Discord */
+  --moon: #f0b232;          /* amarelo da lua */
   --night: #8f86c9;         /* lilás do céu do fundo */
   --sakura: #d98bb0;        /* flores do fundo */
   --line: rgba(220, 215, 255, 0.14);
@@ -52,34 +51,8 @@ body { background: var(--ink-0); }
 }
 .avatar img { border-radius: 50%; filter: none; }
 .avatar:hover img { filter: brightness(1.05) saturate(1.1); }
-.avatar::after { display: none; } /* selo de texto do tema base */
 .avatar__scan { left: 12px; right: 12px; top: 12px; border-radius: 2px; }
 @keyframes scan { 0%, 100% { transform: translateY(0); opacity: 0; } 10%, 90% { opacity: 1; } 50% { transform: translateY(92px); } }
-
-/* bolinha de status: lua (ausente), verde (online), vermelha (ocupado), cinza (offline) */
-.avatar__status {
-  position: absolute; right: 2px; bottom: 2px;
-  width: 34px; height: 34px; border-radius: 50%;
-  background: var(--ink-1);
-  display: grid; place-items: center;
-}
-.avatar__status::before {
-  content: ""; width: 20px; height: 20px; border-radius: 50%;
-  background: #80848e;
-  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 4px, #000 4.5px);
-          mask: radial-gradient(circle at 50% 50%, transparent 0 4px, #000 4.5px);
-}
-.avatar[data-status="online"] .avatar__status::before { background: #23a55a; -webkit-mask: none; mask: none; }
-.avatar[data-status="in-game"] .avatar__status::before { background: #23a55a; -webkit-mask: none; mask: none; box-shadow: 0 0 10px #23a55a; }
-.avatar[data-status="busy"] .avatar__status::before {
-  -webkit-mask: none; mask: none;
-  background: linear-gradient(var(--ink-1), var(--ink-1)) center / 12px 4px no-repeat, #f23f43;
-}
-.avatar[data-status="away"] .avatar__status::before {
-  background: var(--moon);
-  -webkit-mask: radial-gradient(circle at 28% 28%, transparent 0 7px, #000 7.5px);
-          mask: radial-gradient(circle at 28% 28%, transparent 0 7px, #000 7.5px);
-}
 
 /* balão do status personalizado */
 .bubble {
@@ -107,11 +80,6 @@ body { background: var(--ink-0); }
   font-weight: 800; font-size: 12px; color: #fff;
   background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line);
 }
-.avatar[data-status="away"] ~ .id__text .dot,
-.id__av:has(.avatar[data-status="away"]) ~ .id__text .dot { background: var(--moon); border: 0; box-shadow: 0 0 8px rgba(240, 178, 50, 0.6); }
-.id__av:has(.avatar[data-status="online"]) ~ .id__text .dot,
-.id__av:has(.avatar[data-status="in-game"]) ~ .id__text .dot { background: #23a55a; box-shadow: 0 0 8px #23a55a; }
-.id__av:has(.avatar[data-status="busy"]) ~ .id__text .dot { background: #f23f43; }
 
 /* ---------------- insígnias ---------------- */
 .badges {

@@ -1,7 +1,7 @@
 # Reki.Bio — WebBio 2.0
 
 Bio pessoal do **Reki!** (Discord `reki_em` · Steam `Rek1!`), em HTML, CSS e JavaScript puro (sem build).
-Visual baseado no perfil do Discord (banner, avatar redondo com status de lua, "Waiting for the sea"
+Visual baseado no perfil do Discord (banner, avatar redondo, "Waiting for the sea"
 e coleção de jogos) por cima do fundo animado do perfil Steam (jardim japonês ao luar).
 
 No ar em **https://ikerbrandao.github.io** (GitHub Pages, branch `main`, pasta raiz).
@@ -19,12 +19,11 @@ css/reki.css        camada do Reki! (cores da noite, banner, avatar, jogos, equa
 assets/banner.jpg   o banner do perfil do Discord do Reki!
 
 scripts/yt-audio.js player oficial do YouTube com cara de <audio> (começa em 4:56, faz loop)
-scripts/index.js    status Steam, revelação, player, horas da Steam, botão de copiar o Discord
+scripts/index.js    revelação, player, horas da Steam, botão de copiar o Discord
 scripts/live.js     carrega data/specs.json
 
 data/specs.json        specs          (gerado por tools/specs.bat)
 data/steam-hours.json  horas na Steam (gerado por tools/specs.bat)
-data/steam.json        status Steam   (gerado por tools/sync-steam.mjs)
 ```
 
 ## Música
@@ -50,11 +49,6 @@ tools\specs.bat
 - Tudo também vai para a área de transferência.
 
 Teclado e headset o Windows não sabe o modelo: edite o `"—"` em `data/specs.json`.
-
-## Status da Steam
-
-`node tools/sync-steam.mjs` atualiza `data/steam.json` (online, ausente, ocupado, jogando, offline).
-No GitHub, a Action `.github/workflows/steam-sync.yml` faz isso sozinha a cada 5 minutos.
 
 ## Abrindo o site no seu PC
 

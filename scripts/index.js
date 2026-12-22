@@ -1,71 +1,18 @@
 /* ==========================================================================
-   index.js — perfil: status da Steam, tela de revelação com pulso ASCII,
+   index.js — perfil: tela de revelação com pulso ASCII,
    player de música e botão de copiar o Discord
    ========================================================================== */
 
 (() => {
   "use strict";
 
-  // Nome e avatar são os do Discord (fixos no HTML); da Steam vêm só o status e o "desde".
-  const STEAM_FALLBACK = { name: "Rek1!", status: "away", memberSince: "November 1, 2020" };
+  // Nome e avatar são os do Discord; tudo da Steam é fixo no HTML, menos as horas (setupHours).
+  const STEAM_NAME = "Rek1!";
   const MIN_LOADING_MS = 2600;
   const DEFAULT_VOLUME = 0.35;
 
   const $ = (s) => document.querySelector(s);
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-
-  /* ======================================================================
-     Steam: o status vem de data/steam.json, que a GitHub Action
-     (.github/workflows/steam-sync.yml) atualiza a cada 5 minutos.
-     ====================================================================== */
-  function loadSteam() {
-    return fetch("data/steam.json", { cache: "no-cache" })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
-      .then((data) => (data && data.name ? { ...data, ok: true } : Promise.reject(new Error("vazio"))))
-      .catch(() => ({ ...STEAM_FALLBACK, ok: false }));
-  }
-
-  const STATUS_LABEL = { online: "online", away: "ausente", busy: "ocupado", "in-game": "jogando", offline: "offline" };
-
-  /** Atualiza só o que muda com o tempo (status, nome, selo de sync). */
-  function applyStatus(steam) {
-    const sync = $("#sync");
-    sync.classList.toggle("is-ok", !!steam.ok);
-    sync.classList.toggle("is-fail", !steam.ok);
-    sync.dataset.tip = steam.ok
-      ? `Status da Steam${steam.updated ? " · mudou " + timeAgo(steam.updated) : ""}`
-      : "Steam indisponível — usando dados locais";
-
-    const status = STATUS_LABEL[(steam.status || "").toLowerCase()] ? steam.status.toLowerCase() : "offline";
-    const link = $("#avatar-link");
-    link.dataset.status = status;
-    link.dataset.label = STATUS_LABEL[status];
-    if (steam.profileUrl) link.href = steam.profileUrl;
-    $("#status").textContent = status === "in-game" && steam.game ? `jogando ${steam.game}` : STATUS_LABEL[status];
-  }
-
-  function applySteam(steam) {
-    applyStatus(steam);
-    const year = (steam.memberSince || "").match(/\d{4}/);
-    $("#since").textContent = year ? `steam since ${year[0]}` : "steam";
-  }
-
-  /* A GitHub Action confere a Steam a cada ~5 min; a página relê o JSON a cada minuto. */
-  function watchSteam() {
-    setInterval(async () => {
-      if (document.hidden) return;
-      const steam = await loadSteam();
-      if (steam.ok) applyStatus(steam);
-    }, 60000);
-  }
-
-  function timeAgo(iso) {
-    const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-    if (!Number.isFinite(m) || m < 1) return "agora";
-    if (m < 60) return `há ${m} min`;
-    const h = Math.round(m / 60);
-    return h < 24 ? `há ${h} h` : `em ${new Date(iso).toLocaleDateString("pt-BR")}`;
-  }
 
   /* ======================================================================
      Player
@@ -176,7 +123,7 @@
   /* ======================================================================
      Tela de revelação: clique -> pulso de círculos ASCII + log de "boot"
      ====================================================================== */
-  function setupGate(steamPromise, player) {
+  function setupGate(player) {
     const gate = $("#gate");
     const log = $("#gate-log");
     const bar = $("#gate-bar");
@@ -216,11 +163,11 @@
 
       line("iniciando kernel ascii ......... <b>OK</b>");
       await wait(450);
-      line("abrindo túnel para steamcommunity ...");
-      const [steam] = await Promise.all([steamPromise, wait(550)]);
-      line(steam.ok ? "perfil sincronizado ........... <b>OK</b>" : "steam offline — usando <b>cache local</b>");
+      line("carregando perfil ...");
+      await wait(550);
+      line("perfil carregado .............. <b>OK</b>");
       await wait(450);
-      line(`identidade: <b>${escapeHTML($("#name").dataset.text)}</b> · steam <b>${escapeHTML(steam.name)}</b>`);
+      line(`identidade: <b>${escapeHTML($("#name").dataset.text)}</b> · steam <b>${escapeHTML(STEAM_NAME)}</b>`);
       await wait(400);
       line("descriptografando payload ......... <b>OK</b>");
 
@@ -403,9 +350,6 @@
     const card = $("#card");
     card.addEventListener("animationend", (e) => { if (e.target === card) card.classList.add("is-in"); });
 
-    const steamPromise = loadSteam();
-    steamPromise.then((st) => { applySteam(st); watchSteam(); });
-
     // a música vem do player oficial do YouTube (scripts/yt-audio.js) e começa
     // a tocar assim que o navegador deixar: na hora, ou no primeiro clique/tecla
     const audio = new window.YTAudio($("#yt-player"));
@@ -413,7 +357,7 @@
     const kick = () => { if (audio.paused) player.play(); };
     ["pointerdown", "keydown", "touchstart"].forEach((ev) => document.addEventListener(ev, kick, { once: true, capture: true }));
 
-    setupGate(steamPromise, player);
+    setupGate(player);
     setupCopy();
     setupSubpages(audio);
     setupHours();
